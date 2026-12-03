@@ -90,6 +90,35 @@ We will remove "best single predictor of correctness" from the abstract and intr
 **Other points.** We will separate current-state sufficiency (state probe) from the transition into sufficiency (update probe) in the main text; Appendix E shows the information is in the resulting state (0.93–0.94 against 0.95). The Limitations will add that the label is gold-evidence completeness rather than semantic sufficiency, and the calibration gap.
 <!-- END X5jE -->
 
+<!-- BEGIN GENERAL -->
+## General response to all reviewers
+
+Dear Reviewers, dear Area Chair,
+
+Thank you again for the time you have given to our submission. As the discussion period closes today, we summarise here what our three individual responses contain, so that the main points can be read in one place.
+
+**What we accept and will change.**
+- *What the label measures* (AcFv, X5jE). Our sufficiency label is completeness of the gold evidence, not semantic sufficiency or reliability. We will say so in the abstract, introduction, conclusion and Limitations, and move the falsified-paragraph result from the appendix to the main text.
+- *The uptake claim* (X5jE W4, AcFv 3). With the continuous refusal log-odds as a baseline, the model's own output matches the uptake probe on two models and exceeds it on Mistral (0.79–0.83 against 0.77–0.78). We will remove "best single predictor of correctness" and state the claim as: readable from activations, not from text, and not shown to exceed the model's own output.
+- *Calibration and numbers* (X5jE W3). Reviewer X5jE's arithmetic is right. "At 0.95 precision" will be removed; held-out precision is 0.81 / 0.80 / 0.83 at the original threshold and 0.90 / 0.91 / 0.93 with out-of-fold thresholds. The 2Wiki value, the split used for the cross-task figure and the RAGBench taxonomy will be corrected.
+- *Causal tests* (X5jE W2, C9nT 4). We will add a table mapping each intervention to its direction, layers and positions, add Wilson intervals and paired differences, run the missing matched conditions, and state the result as a null under the interventions tested, not as "causally unused".
+- *Text classifier* (C9nT 3). With the full training budget DeBERTa reaches 0.97 on sufficiency, above the probe's 0.95. We will add that row and say plainly that the probe's contribution for sufficiency is not higher accuracy than a text classifier.
+- *Presentation* (C9nT 1–2, AcFv 5). The reason for studying the two tasks together and a summary of the retrieval-stopping results will move to the main text, with a worked example on page 1.
+
+**What holds after the analyses run for this rebuttal.**
+- *Sufficiency against the model's own judgement.* The probe reaches 0.98 against 0.78–0.85 for the refusal log-odds (paired differences +0.13 to +0.21, 95% intervals above +0.11), and 0.97–0.98 among contexts the model refuses.
+- *Sufficiency is not confidence.* Output confidence detects the decisive increment at 0.41–0.45; the probe stays at 0.94 with the output held fixed and at 0.94–0.96 after confidence changes are regressed out.
+- *Uptake under stricter labels* (X5jE W1). Restricted to newly correct answers, or to answers that depend counterfactually on the decisive paragraph, the stored probe stays at 0.76–0.80 and a refitted one reaches 0.78–0.82.
+- *The two tasks are distinct.* The directions are nearly orthogonal (cosine 0.02–0.03), and on complete evidence the models answer correctly only 36–47% of the time.
+- *Use of the scores.* Stopping retrieval on the sufficiency score matches the oracle on all three models, and with out-of-fold thresholds the probe recovers 47–59% of wrongly refused complete contexts at about 1% false alarms.
+
+We have not yet seen a reply to the individual responses, and we understand how busy this period is. If you are able to find a moment before the discussion closes, we would be very grateful to know whether the responses address your concerns, or whether any point remains open: we will be available throughout the day and will answer any further question promptly. Even a brief acknowledgement would help us and the Area Chair.
+
+With thanks for your work on this submission,
+
+The authors
+<!-- END GENERAL -->
+
 ---
 
 # Not part of the reviewer responses
