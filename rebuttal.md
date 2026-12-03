@@ -93,6 +93,32 @@ We will remove "best single predictor of correctness" from the abstract and intr
 <!-- BEGIN GENERAL -->
 ## General response to all reviewers
 
+We thank the three reviewers again for their time and for the detailed reviews. Since the discussion period closes today, we summarise in one place what our individual responses say and what will change in the paper, in the hope that this makes it quick to check whether your concerns have been addressed.
+
+**What we have conceded and will change.**
+- *Meaning of "sufficient" (AcFv, X5jE).* Our label is completeness of the gold evidence, not semantic sufficiency or reliability. We will say so in the abstract, introduction, conclusion and Limitations, and move the falsified-paragraph result from the appendix to the main text.
+- *Uptake claim (X5jE, AcFv).* With the exact refusal log-odds as a baseline, the uptake probe does not exceed the model's own output (0.775 / 0.783 / 0.771 against 0.795 / 0.790 / 0.826; the output is ahead on Mistral). We will remove "best single predictor of correctness". The claim becomes: readable from activations, not from text (at most 0.63), and not shown to exceed the model's output.
+- *Calibration (X5jE).* "At 0.95 precision" will be removed. With the threshold set on out-of-fold scores, held-out precision is 0.90 / 0.91 / 0.93, and the probe recovers 47–59% of the complete contexts the model wrongly refuses at about 1% false alarms.
+- *Causal tests (X5jE, C9nT).* The intervened sufficiency directions are state directions; Section 4 is wrong on this point and will be corrected, with a table mapping each intervention to its direction, layers and positions. We will add Wilson intervals and paired differences, run the remaining matched interventions, and state the result as a null under the interventions tested, not as "causally unused".
+- *Text baseline (C9nT).* With the full training budget DeBERTa reaches 0.97 on sufficiency, above the probe's 0.95. We will add this row and say plainly that the probe's value for sufficiency is not higher accuracy than a text classifier.
+- *Numbers (X5jE).* The 2Wiki uptake value, the split used for cross-task transfer, and the RAGBench domain count will be corrected as described in the response.
+
+**What the new analyses confirm.**
+- *Sufficiency is not confidence and is not read from the output (AcFv, C9nT, X5jE).* The probe reaches 0.98 against 0.78–0.85 for the continuous refusal log-odds (paired differences +0.13 to +0.21, 95% intervals above +0.11) and 0.71–0.77 for the verbalised verdict. Among contexts the model refuses, it still separates complete from incomplete evidence at 0.97–0.98.
+- *Uptake is not an artefact of the label (X5jE).* Under the two stricter labels (newly correct only, and counterfactual dependence on the decisive paragraph) the stored probe stays at 0.76–0.80.
+- *Sufficiency and uptake are distinct (C9nT).* The two directions are nearly orthogonal (cosine 0.02–0.03) and peak at different depths; we study them together because they are the two consecutive decisions of a RAG loop. We will state this in the introduction.
+- *The scores are usable (C9nT, AcFv).* Stopping retrieval on the sufficiency score matches the oracle on all three models (Appendix R); a summary will move to the main text.
+
+**Presentation (AcFv).** A worked example trajectory defining the two tasks on page 1, one takeaway sentence per results paragraph, and secondary numbers moved to tables.
+
+All new numbers come from stored activations and outputs on held-out questions, with no new model runs, and will be included in the revision with the analysis code.
+
+We understand how busy this period is. If you are able to find a moment today, we would be very grateful for a short note on whether the responses resolve your concerns, or on what remains open. We will be available throughout the day and will answer any further question as quickly as we can. Thank you again for your work on our submission.
+<!-- END GENERAL -->
+
+<!-- BEGIN GENERAL -->
+## General response to all reviewers
+
 Dear Reviewers, dear Area Chair,
 
 Thank you again for the time you have given to our submission. As the discussion period closes today, we summarise here what our three individual responses contain, so that the main points can be read in one place.
